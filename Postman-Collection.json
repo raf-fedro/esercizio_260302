@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Player Achievements API",
+    "description": "REST API for managing player achievements",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Achievements",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements",
+        "header": []
+      }
+    },
+    {
+      "name": "Get Achievement by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements/{{achievementId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Create Achievement",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/achievements",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"First Victory\",\n  \"description\": \"Win your first match against any opponent\",\n  \"points\": 100,\n  \"icon\": \"trophy-gold.png\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Achievement",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/v1/achievements/{{achievementId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Achievement Name\",\n  \"description\": \"Updated description with more details\",\n  \"points\": 150,\n  \"icon\": \"updated-icon.png\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Achievement",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/v1/achievements/{{achievementId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Search Achievements by Name",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements/search?name=Victory",
+        "header": []
+      }
+    },
+    {
+      "name": "Filter by Points Range",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements/filter/points?minPoints=50&maxPoints=200",
+        "header": []
+      }
+    },
+    {
+      "name": "Filter by Minimum Points",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements/filter/points?minPoints=150",
+        "header": []
+      }
+    },
+    {
+      "name": "Filter by Maximum Points",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/achievements/filter/points?maxPoints=150",
+        "header": []
+      }
+    }
+  ]
+}
